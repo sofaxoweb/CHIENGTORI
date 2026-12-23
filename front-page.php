@@ -149,8 +149,8 @@ get_header();
           <blockquote class="book-quote-box">
             &ldquo;Voor kinderen die vragen durven stellen als de wereld even stilvalt.&rdquo;
           </blockquote>
-          <a class="book-link-action" href="https://chiengtori.nl/product/de-nacht-die-blauw-bleef/">
-            <span>Houd mij op de hoogte</span>
+          <a class="book-link-action" href="https://chiengtori.nl/product/de-nacht-die-blauw-bleef/" aria-label="Lees meer over De nacht die blauw bleef">
+            <span>Lees meer</span>
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4">
               <path d="M1,7.5 H13 M8,2.5 L13,7.5 L8,12.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -182,8 +182,8 @@ get_header();
           <blockquote class="book-quote-box">
             &ldquo;Een kleurrijke ode aan verbeelding, uitvinden en lekker eigenwijs denken.&rdquo;
           </blockquote>
-          <a class="book-link-action" href="https://chiengtori.nl/product/jacob-van-loon/">
-            <span>Houd mij op de hoogte</span>
+          <a class="book-link-action" href="https://chiengtori.nl/product/jacob-van-loon/" aria-label="Lees meer over Mila en het museum van morgen">
+            <span>Lees meer</span>
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4">
               <path d="M1,7.5 H13 M8,2.5 L13,7.5 L8,12.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>

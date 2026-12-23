@@ -693,6 +693,12 @@ img {
   transition: box-shadow 0.3s ease;
 }
 
+/* Homepage book cards are fully clickable (stretched link below) */
+.upcoming-section .book-card-item {
+  position: relative;
+  cursor: pointer;
+}
+
 .book-card-item:hover {
   box-shadow: 0 16px 36px rgba(18, 60, 43, 0.08);
 }
@@ -823,6 +829,29 @@ img {
   gap: 12px;
   color: var(--color-blue);
   border-color: var(--color-blue);
+}
+
+/* Stretched link: the whole homepage book card is clickable */
+.upcoming-section .book-link-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.book-card-item:hover .book-link-action {
+  gap: 12px;
+  color: var(--color-blue);
+  border-color: var(--color-blue);
+}
+
+.book-link-action:focus-visible {
+  outline: none;
+}
+
+.book-link-action:focus-visible::after {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 4px;
 }
 
 /* ── Brand Story Section (Shared) ── */
