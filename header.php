@@ -55,6 +55,15 @@
     </nav>
 
     <div class="header-actions">
+      <!-- Mobile cart: always visible in the mobile header (desktop cart is in the main nav) -->
+      <a href="<?php echo esc_url( $chiengtori_cart_url ); ?>" class="cart-wrap cart-wrap-mobile" id="header-cart-icon-mobile" aria-label="<?php echo esc_attr( sprintf( __( 'Winkelmand (%d items)', 'chiengtori' ), $chiengtori_cart_count ) ); ?>">
+        <svg viewBox="0 0 30 30" fill="none" stroke="#123C2B" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 9h18l-2 13H8L6 9Z"/>
+          <path d="M11 9V7a4 4 0 0 1 8 0v2"/>
+        </svg>
+        <span class="cart-badge" <?php echo $chiengtori_cart_count === 0 ? 'style="display:none;"' : ''; ?>><?php echo esc_html( $chiengtori_cart_count ); ?></span>
+      </a>
+
       <a class="cta-pill" href="<?php echo esc_url( home_url( '/#nieuwsbrief' ) ); ?>">
         <span><?php esc_html_e( 'Blijf op de hoogte', 'chiengtori' ); ?></span>
         <svg class="icon-arrow" viewBox="0 0 15 15" fill="none" stroke="#123C2B" stroke-width="1.4" aria-hidden="true">

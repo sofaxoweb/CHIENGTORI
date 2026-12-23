@@ -205,17 +205,26 @@ function chiengtori_cart_fragments( $fragments ) {
     $cart_count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
     $cart_url   = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/cart/' );
 
-    ob_start();
-    ?>
-    <a href="<?php echo esc_url( $cart_url ); ?>" class="cart-wrap" id="header-cart-icon" aria-label="<?php echo esc_attr( sprintf( __( 'Winkelmand (%d items)', 'chiengtori' ), $cart_count ) ); ?>">
-      <svg viewBox="0 0 30 30" fill="none" stroke="#123C2B" stroke-width="1.6" aria-hidden="true">
-        <path d="M6 9h18l-2 13H8L6 9Z"/>
-        <path d="M11 9V7a4 4 0 0 1 8 0v2"/>
-      </svg>
-      <span class="cart-badge" <?php echo $cart_count === 0 ? 'style="display:none;"' : ''; ?>><?php echo esc_html( $cart_count ); ?></span>
-    </a>
-    <?php
-    $fragments['a#header-cart-icon'] = ob_get_clean();
+    // Desktop cart (in the main nav) and mobile cart (in the mobile header)
+    $cart_icons = array(
+        'a#header-cart-icon'        => array( 'header-cart-icon', 'cart-wrap' ),
+        'a#header-cart-icon-mobile' => array( 'header-cart-icon-mobile', 'cart-wrap cart-wrap-mobile' ),
+    );
+
+    foreach ( $cart_icons as $selector => $icon ) {
+        ob_start();
+        ?>
+        <a href="<?php echo esc_url( $cart_url ); ?>" class="<?php echo esc_attr( $icon[1] ); ?>" id="<?php echo esc_attr( $icon[0] ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Winkelmand (%d items)', 'chiengtori' ), $cart_count ) ); ?>">
+          <svg viewBox="0 0 30 30" fill="none" stroke="#123C2B" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 9h18l-2 13H8L6 9Z"/>
+            <path d="M11 9V7a4 4 0 0 1 8 0v2"/>
+          </svg>
+          <span class="cart-badge" <?php echo $cart_count === 0 ? 'style="display:none;"' : ''; ?>><?php echo esc_html( $cart_count ); ?></span>
+        </a>
+        <?php
+        $fragments[ $selector ] = ob_get_clean();
+    }
+
     return $fragments;
 }
 add_filter( 'woocommerce_add_to_cart_fragments', 'chiengtori_cart_fragments' );

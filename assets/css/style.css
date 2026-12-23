@@ -330,6 +330,11 @@ img {
   gap: 16px;
 }
 
+/* Mobile cart icon: hidden on desktop, shown in the mobile header below */
+.cart-wrap-mobile {
+  display: none;
+}
+
 .cta-pill {
   display: inline-flex;
   align-items: center;
@@ -2478,6 +2483,14 @@ a.contact-info-value:hover {
   .main-nav,
   .header-actions .cta-pill {
     display: none;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .cart-wrap-mobile {
+    display: flex;
   }
 
   .hamburger {
