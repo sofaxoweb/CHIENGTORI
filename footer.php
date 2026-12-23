@@ -47,7 +47,7 @@
    
 
     <div class="footer-bottom">
-      <span class="copyright">&copy; <?php echo esc_html( date( 'Y' ) ); ?> CHIENGTORI</span>
+      <span class="copyright">&copy; <?php echo esc_html( max( 2027, (int) date( 'Y' ) ) ); ?> CHIENGTORI</span>
       <div class="footer-legal-links">
         <a href="<?php echo esc_url( chiengtori_page_url( 'privacy' ) ); ?>" class="<?php echo chiengtori_is_active( 'privacy' ) ? 'active' : ''; ?>"><?php esc_html_e( 'PRIVACY', 'chiengtori' ); ?></a>
         <a href="#"><?php esc_html_e( 'VOORWAARDEN', 'chiengtori' ); ?></a>
